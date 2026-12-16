@@ -84,6 +84,46 @@ Full design details are in the repo above.
 **Status:** Delivered CAD models.
 
 ---
+## GearMaster Gear Generator (Open Source)
+
+**Onshape custom feature (FeatureScript) that generates fully parametric involute gears in a Part Studio: spur, helical, double helical, profile-shifted, internal, rack, bevel and worm gears**
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+![The six gear types GMGG generates](images/gearmaster_gear_types.jpg)
+*Gear types and placement conventions, from the user guide*
+
+</td>
+<td width="50%" valign="top">
+
+![GMGG feature dialog in Onshape](images/gearmaster_dialog.png)
+*One feature dialog for every gear type*
+
+</td>
+</tr>
+</table>
+
+- **Role:** Sole developer
+- **Software:** Onshape FeatureScript
+- **Context:** Personal open-source project, published on Onshape as v1.0.0 under the BSD 3-Clause license
+- **Repo:** [GearMaster](https://github.com/GitMasterLOL/GearMaster)
+- **Onshape document:** [GearMaster Gear Generator](https://cad.onshape.com/documents/1154a106e8a4327509bb5077/w/2bc1a8559a9c343cbfafe5a7/e/de5ce1d97fdc296bd0a099ef)
+
+**Key design points**
+- **Port and extension:** A FeatureScript port of the [GF Gear Generator](https://github.com/CenturySturgeon/GF-Gear-Generator) add-in for Autodesk Fusion. All 11 of its commands are merged into one custom feature with a gear type selector.
+- **Shared options:** Metric module or English diametral pitch, pressure angle from 14.5° to 30°, placement on any mate connector, and a fast compute mode with fewer points and loft sections for quick previews.
+- **Added for 3D printing:** A backlash allowance on every gear type. Each part is thinned by half the value at the pitch circle, so two mating parts with the same value give exactly that total play.
+- **Bevel gears:** Made one per feature from any pitch cone angle (2° to 88°) instead of as a fixed 90° pair, so any shaft angle works. Teeth can be straight, spiral or double spiral.
+- **Internal gears:** A standard form with true involute tooth spaces and 0.25 × module clearance, with tooth tips kept outside the base circle so the flanks stay involute. GF's convex-tooth form is kept as an option for rings with nearly as many teeth as the pinion.
+- **Racks and worms:** Straight, helical or double helical racks from 1 to 1000 teeth, and worm drives that are created already in mesh at the correct centre distance.
+- **Documentation:** Illustrated user guide, a meshing guide with centre distance, phasing and bevel pairing formulas, and an example Part Studio for every gear type.
+- **Limitations:** Root undercut is not modelled for low tooth counts, bevel teeth use Tredgold's back-cone approximation, and worms are single-start with a straight-sided (ZA) profile.
+
+**Status:** v1.0.0 released. Every gear type regenerates in Onshape.
+
+---
 ## CNC Auto Door Retrofit (Design Exercise)
 
 **Retrofit mechanism that automates a horizontally sliding CNC machine door using a compliant friction roller on the door's top edge. Sized for a 21.5 kg and a 5 s open/close cycle.**
