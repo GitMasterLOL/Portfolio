@@ -178,7 +178,7 @@ Design report, STEP assembly, manufacturing drawings and BOM are in the repo.
 </td>
 <td width="50%" valign="top">
 
-![Full arm assembly](images/arm_mounts.png)
+![Full arm assembly](images/arm_mounts.jpeg)
 *Arm used in the year 2026-27*
 
 </td>
